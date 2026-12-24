@@ -448,7 +448,8 @@ em.accent, .accent {
 .article-card:hover { border-color: transparent; }
 
 .article-card .card-visual {
-  aspect-ratio: 4 / 3.4;
+  aspect-ratio: 4 / 3;
+  height: auto;
   border-radius: 0.8rem;
   width: 100%;
   object-fit: cover;
