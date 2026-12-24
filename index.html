@@ -13,7 +13,7 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
-        <img class="brand-mark" src="/favicon.svg" alt="" width="32" height="32">
+        <span class="brand-mark" aria-hidden="true">HR</span>
         <span class="brand-word">HerzRaum</span>
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
@@ -34,48 +34,28 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">Alltag · Sanft · Unaufgeregt</p>
-          <h1>Sanfte Haarpflege, die in den Alltag passt.</h1>
+          <p class="pill-label">Alltag · Sanft · Unaufgeregt</p>
+          <h1>Sanfte Haarpflege, die in den <em class="accent">Alltag</em> passt.</h1>
           <p class="lead">Willkommen bei HerzRaum. Hier findest du ruhige Routinen für feines Haar, eine wohltuende Kopfhautpflege und kleine Handgriffe, die Längen geschmeidig halten – ohne Eile und ohne große Versprechen.</p>
-          <p>
+          <div class="hero-actions">
             <a class="btn" href="/blog">Artikel entdecken</a>
-          </p>
+            <a class="btn btn-ghost" href="/ueber-mich">Mehr über Ines</a>
+          </div>
+          <ul class="topic-pills" aria-label="Themenwelten">
+            <li><a href="/blog/feines-blondes-haar-alltagsroutine">Feines &amp; blondes Haar</a></li>
+            <li><a href="/blog/kopfhautpflege-zu-hause-3-minuten-ritual">Kopfhaut &amp; Pflegeroutinen</a></li>
+            <li><a href="/blog/frizz-trockene-spitzen-winter-pflegetipps">Glanz, Anti-Frizz &amp; Spitzenpflege</a></li>
+          </ul>
         </div>
-        <img class="hero-visual" src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1200" height="800">
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="themen-titel">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Themenwelten</p>
-          <h2 id="themen-titel">Drei ruhige Einstiege in die Pflege</h2>
-          <p>Wähle das Thema, das gerade zu deinem Haaralltag passt.</p>
-        </div>
-        <div class="topic-grid">
-          <a class="topic-card" href="/blog/feines-blondes-haar-alltagsroutine">
-            <img class="card-visual" src="/images/topic-fine-blonde.jpg" alt="Feine blonde Haarsträhnen auf warmem Leinen neben einem zarten Zweig" width="800" height="600">
-            <div class="card-body">
-              <h3>Feines &amp; blondes Haar</h3>
-              <p>Leichte Routinen für Waschen, Föhnen und Bürsten – damit feines Haar luftig bleibt.</p>
-              <span class="text-link">Zum Artikel</span>
-            </div>
-          </a>
-          <a class="topic-card" href="/blog/kopfhautpflege-zu-hause-3-minuten-ritual">
-            <img class="card-visual" src="/images/topic-scalp-ritual.jpg" alt="Holzbürste und Schale mit Blütenblättern auf Leinen als ruhiges Pflegeritual" width="800" height="600">
-            <div class="card-body">
-              <h3>Kopfhaut &amp; Pflegeroutinen</h3>
-              <p>Ein kurzes, kosmetisches Ritual für sanfte Reinigung und eine entspannte Kopfhaut im Alltag.</p>
-              <span class="text-link">Zum Artikel</span>
-            </div>
-          </a>
-          <a class="topic-card" href="/blog/frizz-trockene-spitzen-winter-pflegetipps">
-            <img class="card-visual" src="/images/topic-shine-ends.jpg" alt="Glänzende Haarlängen auf Leinen mit Seidenband und getrockneten Blüten" width="800" height="600">
-            <div class="card-body">
-              <h3>Glanz, Anti-Frizz &amp; Spitzenpflege</h3>
-              <p>Was Längen im Winter geschmeidiger hält: weniger Reibung, sanfter Schutz, ruhige Feuchtigkeitspflege.</p>
-              <span class="text-link">Zum Artikel</span>
-            </div>
+        <div class="hero-visual-wrap">
+          <span class="sparkle" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.6 6.3 5.1 10.8 12 12-6.9 1.2-11.4 5.7-12 12-.6-6.3-5.1-10.8-12-12C6.9 10.8 11.4 6.3 12 0z"/></svg></span>
+          <div class="arch-frame hero-arch">
+            <img src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1200" height="800">
+          </div>
+          <a class="float-card" href="/blog/kopfhautpflege-zu-hause-3-minuten-ritual">
+            <span class="float-top"><span>Aktuell im Blog</span><span class="float-tag">5 Min. Lesezeit</span></span>
+            <span class="float-title">Wohltuende Kopfhautpflege zu Hause: Ein ruhiges 3-Minuten-Pflegeritual</span>
+            <span class="float-meta">Kopfhaut &amp; Pflegeroutinen</span>
           </a>
         </div>
       </div>
@@ -83,19 +63,19 @@
 
     <section class="section" aria-labelledby="artikel-titel">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Neu im Blog</p>
-          <h2 id="artikel-titel">Aktuelle Artikel</h2>
-          <p>Drei Texte für den Einstieg – klar, alltagstauglich und ohne Produktempfehlungen.</p>
+        <div class="section-head split">
+          <div>
+            <p class="eyebrow">Neu im Blog</p>
+            <h2 id="artikel-titel">Aktuelle <em>Artikel</em></h2>
+          </div>
+          <p class="section-note">Drei Texte für den Einstieg – klar, alltagstauglich und ohne Produktempfehlungen.</p>
         </div>
         <div class="article-grid">
           <a class="article-card" href="/blog/feines-blondes-haar-alltagsroutine">
             <img class="card-visual" src="/images/topic-fine-blonde.jpg" alt="" width="800" height="600">
+            <div class="read-cue"><span class="read-num">6</span><span class="read-unit">Minuten Lesezeit</span></div>
+            <p class="card-cat">Feines &amp; blondes Haar</p>
             <div class="card-body">
-              <div class="meta-row">
-                <span class="badge">Feines &amp; blondes Haar</span>
-                <span>6 Min. Lesezeit</span>
-              </div>
               <h3>Feines, blondes Haar im Alltag: 5 sanfte Routine-Tipps für mehr Leichtigkeit &amp; Volumen</h3>
               <p>Vom Waschen bis zum Föhnen: kleine Schritte, die feines Haar weniger beschweren.</p>
               <span class="text-link">Weiterlesen</span>
@@ -103,11 +83,9 @@
           </a>
           <a class="article-card" href="/blog/kopfhautpflege-zu-hause-3-minuten-ritual">
             <img class="card-visual" src="/images/topic-scalp-ritual.jpg" alt="" width="800" height="600">
+            <div class="read-cue"><span class="read-num">5</span><span class="read-unit">Minuten Lesezeit</span></div>
+            <p class="card-cat">Kopfhaut &amp; Pflegeroutinen</p>
             <div class="card-body">
-              <div class="meta-row">
-                <span class="badge">Kopfhaut &amp; Pflegeroutinen</span>
-                <span>5 Min. Lesezeit</span>
-              </div>
               <h3>Wohltuende Kopfhautpflege zu Hause: Ein ruhiges 3-Minuten-Pflegeritual</h3>
               <p>Sanfte Reinigung, eine kurze Massage und ein Moment Ausgleich – rein kosmetisch gedacht.</p>
               <span class="text-link">Weiterlesen</span>
@@ -115,11 +93,9 @@
           </a>
           <a class="article-card" href="/blog/frizz-trockene-spitzen-winter-pflegetipps">
             <img class="card-visual" src="/images/topic-shine-ends.jpg" alt="" width="800" height="600">
+            <div class="read-cue"><span class="read-num">6</span><span class="read-unit">Minuten Lesezeit</span></div>
+            <p class="card-cat">Glanz, Anti-Frizz &amp; Spitzenpflege</p>
             <div class="card-body">
-              <div class="meta-row">
-                <span class="badge">Glanz, Anti-Frizz &amp; Spitzenpflege</span>
-                <span>6 Min. Lesezeit</span>
-              </div>
               <h3>Frizz &amp; trockene Spitzen im Winter bändigen: Was den Längen wirklich hilft</h3>
               <p>Heizungsluft, Reibung und Hitze: typische Alltagsfehler und ruhigere Alternativen.</p>
               <span class="text-link">Weiterlesen</span>
@@ -130,14 +106,39 @@
     </section>
 
     <section class="section" aria-labelledby="ueber-titel">
-      <div class="wrap about-teaser">
-        <div class="about-copy card" style="padding:1.2rem;">
+      <div class="wrap feature">
+        <div class="feature-visual">
+          <img src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1200" height="800">
+        </div>
+        <div class="feature-copy">
           <p class="eyebrow">Über mich</p>
           <h2 id="ueber-titel">Schön, dass du da bist.</h2>
           <p>Ich bin Ines, und HerzRaum ist mein Blog für sanfte Haarpflege im Alltag. Hier darf es ruhig zugehen: ohne Druck, ohne komplizierte Regeln und mit Freude an den kleinen Dingen.</p>
-          <p style="margin-top:1.1rem">
-            <a class="btn btn-ghost" href="/ueber-mich">Mehr über Ines</a>
-          </p>
+          <a class="btn" href="/ueber-mich">Mehr über Ines</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="themen-titel">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Themenwelten</p>
+          <h2 id="themen-titel">Drei ruhige Einstiege in die <em>Pflege</em></h2>
+          <p class="section-note">Wähle das Thema, das gerade zu deinem Haaralltag passt.</p>
+        </div>
+        <div class="topic-grid">
+          <a class="topic-card" href="/blog/feines-blondes-haar-alltagsroutine">
+            <img class="card-visual" src="/images/topic-fine-blonde.jpg" alt="Feine blonde Haarsträhnen auf warmem Leinen neben einem zarten Zweig" width="800" height="600">
+            <span class="topic-label"><h3>Feines &amp; blondes Haar</h3><span class="topic-desc">Leichte Routinen für Waschen, Föhnen und Bürsten – damit feines Haar luftig bleibt.</span><span class="topic-more">Zum Artikel</span></span>
+          </a>
+          <a class="topic-card" href="/blog/kopfhautpflege-zu-hause-3-minuten-ritual">
+            <img class="card-visual" src="/images/topic-scalp-ritual.jpg" alt="Holzbürste und Schale mit Blütenblättern auf Leinen als ruhiges Pflegeritual" width="800" height="600">
+            <span class="topic-label"><h3>Kopfhaut &amp; Pflegeroutinen</h3><span class="topic-desc">Ein kurzes, kosmetisches Ritual für sanfte Reinigung und eine entspannte Kopfhaut im Alltag.</span><span class="topic-more">Zum Artikel</span></span>
+          </a>
+          <a class="topic-card" href="/blog/frizz-trockene-spitzen-winter-pflegetipps">
+            <img class="card-visual" src="/images/topic-shine-ends.jpg" alt="Glänzende Haarlängen auf Leinen mit Seidenband und getrockneten Blüten" width="800" height="600">
+            <span class="topic-label"><h3>Glanz, Anti-Frizz &amp; Spitzenpflege</h3><span class="topic-desc">Was Längen im Winter geschmeidiger hält: weniger Reibung, sanfter Schutz, ruhige Feuchtigkeitspflege.</span><span class="topic-more">Zum Artikel</span></span>
+          </a>
         </div>
       </div>
     </section>
