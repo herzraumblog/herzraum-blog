@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://herzraum.blog/sitemap.xml
