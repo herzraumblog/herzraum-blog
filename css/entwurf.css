@@ -568,3 +568,167 @@ body.readable-beratung .serie-card > p:not(.serie-kicker),
 body.readable-beratung .anliegen-card > p:not(.serie-kicker) {
   max-width: 38rem;
 }
+
+/* Mehr Farbe und gefüllte Buttons: Produkte, Beratung, Quiz-Ergebnis. Palette bleibt HerzRaum. */
+body.produkte-page .btn,
+body.readable-beratung .btn,
+body.readable-quiz .btn {
+  background: #9a3f5c;
+  border-color: #9a3f5c;
+  color: #fcf9f3;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 0.85rem 1.55rem;
+  min-height: 3.15rem;
+}
+
+body.produkte-page .btn:hover,
+body.readable-beratung .btn:hover,
+body.readable-quiz .btn:hover {
+  background: #7e3149;
+  border-color: #7e3149;
+  color: #fcf9f3;
+}
+
+body.produkte-page .btn:focus-visible,
+body.readable-beratung .btn:focus-visible,
+body.readable-quiz .btn:focus-visible {
+  outline: 3px solid #3d2a20;
+  outline-offset: 3px;
+}
+
+body.produkte-page .btn-ghost,
+body.readable-beratung .btn-ghost,
+body.readable-quiz .btn-ghost {
+  background: #f7e4e6;
+  border-color: #9a3f5c;
+  color: #3d2a20;
+}
+
+body.produkte-page .btn-ghost:hover,
+body.readable-beratung .btn-ghost:hover,
+body.readable-quiz .btn-ghost:hover {
+  background: #e0d8c8;
+  border-color: #7e3149;
+  color: #3d2a20;
+}
+
+body.produkte-page .serie-card,
+body.produkte-page .anliegen-card,
+body.readable-beratung .beratung-series .serie-card,
+body.readable-beratung .beratung-series .anliegen-card,
+body.readable-quiz .result-serie-grid .serie-card {
+  border-top: 0;
+  border-radius: 0.45rem;
+  padding: 1.55rem 1.45rem 1.5rem;
+  overflow: hidden;
+}
+
+body.produkte-page .serie-grid .serie-card:nth-child(odd),
+body.produkte-page .anliegen-grid .anliegen-card:nth-child(odd),
+body.readable-beratung .beratung-series .serie-grid .serie-card:nth-child(odd),
+body.readable-beratung .beratung-series .anliegen-card:nth-child(odd),
+body.readable-quiz .result-serie-grid .serie-card:nth-child(odd) {
+  background: #e0d8c8;
+}
+
+body.produkte-page .serie-grid .serie-card:nth-child(even),
+body.produkte-page .anliegen-grid .anliegen-card:nth-child(even),
+body.readable-beratung .beratung-series .serie-grid .serie-card:nth-child(even),
+body.readable-beratung .beratung-series .anliegen-card:nth-child(even),
+body.readable-quiz .result-serie-grid .serie-card:nth-child(even) {
+  background: #f7e4e6;
+}
+
+body.produkte-page .anliegen-grid .anliegen-card:nth-child(3) {
+  background: #e0d8c8;
+}
+
+body.readable-beratung .beratung-series .serie-photo,
+body.readable-quiz .result-serie-grid .serie-photo {
+  width: calc(100% + 2.9rem);
+  max-width: none;
+  margin: -1.55rem -1.45rem 1rem;
+  border-radius: 0;
+}
+
+body.produkte-page .serie-steps li,
+body.readable-beratung .beratung-series .serie-steps li,
+body.readable-quiz .result-serie-grid .serie-steps li {
+  border-bottom-color: rgba(61, 42, 32, 0.18);
+}
+
+body.produkte-page .topic-pills a {
+  background: #f7e4e6;
+  border: 1px solid #9a3f5c;
+  border-radius: 999px;
+  padding: 0.48rem 1rem;
+  color: #3d2a20;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+body.produkte-page .topic-pills a:hover,
+body.produkte-page .topic-pills a:focus-visible {
+  background: #9a3f5c;
+  border-color: #9a3f5c;
+  color: #fcf9f3;
+}
+
+body.produkte-page .produkte-shop {
+  background: #f7e4e6;
+  border-top: 0;
+  border-radius: 0.45rem;
+  padding: 1.8rem 1.6rem 1.9rem;
+}
+
+body.produkte-page .close-band {
+  background: #e0d8c8;
+  border: 0;
+  border-radius: 0.45rem;
+  padding: 2.4rem 1.4rem;
+}
+
+body.produkte-page {
+  color: #3d2a20;
+}
+
+body.produkte-page h1,
+body.produkte-page h2,
+body.produkte-page h3 {
+  color: #3d2a20;
+  font-weight: 600;
+}
+
+body.produkte-page .lead,
+body.produkte-page .section-note,
+body.produkte-page .produkte-note p,
+body.produkte-page .serie-card > p:not(.serie-kicker):not(.serie-link),
+body.produkte-page .anliegen-card > p:not(.serie-kicker):not(.serie-link),
+body.produkte-page .produkte-shop p:not(.ad-note),
+body.produkte-page .close-band p:not(.eyebrow) {
+  color: #3d2a20;
+  font-size: 1.125rem;
+  line-height: 1.65;
+}
+
+body.produkte-page .serie-kicker,
+body.produkte-page .eyebrow,
+body.produkte-page .pill-label,
+body.produkte-page .serie-steps li span {
+  color: #3d2a20;
+  font-weight: 600;
+}
+
+body.produkte-page .serie-kicker,
+body.produkte-page .eyebrow,
+body.produkte-page .pill-label {
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+}
+
+body.produkte-page .serie-steps li {
+  color: #3d2a20;
+  font-size: 1.05rem;
+}
