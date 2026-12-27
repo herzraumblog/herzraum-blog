@@ -230,21 +230,62 @@
   function seriesOffer(concern) {
     const renew = "https://fillalilla.mymonat.com/shop/products/renew-hydrating-system-6000006154?globallanguage=de&globalmarket=de";
     const advanced = "https://fillalilla.mymonat.com/shop/products/advanced-hydrating-system-6000006155?globallanguage=de&globalmarket=de";
+    const beads = "https://fillalilla.mymonat.com/shop/products/rejuvabeads-6000005283?globallanguage=de&globalmarket=de";
+    const revive = "https://fillalilla.mymonat.com/shop/products/volumizing-revive-shampoo-6000005359?globallanguage=de&globalmarket=de";
+    const scalp = "https://fillalilla.mymonat.com/shop/products/monat-scalp-comfort-rebalancing-serum-6000004915?globallanguage=de&globalmarket=de";
+    const vinegar = "https://fillalilla.mymonat.com/shop/products/purifying-vinegar-rinse-6000005287?globallanguage=de&globalmarket=de";
     const overview = "https://fillalilla.mymonat.com/shop?globallanguage=de&globalmarket=de";
-    const moisture = concern === "trocken" || concern === "frizz" || concern === "spliss";
-    if (moisture) {
-      const intro = concern === "trocken"
-        ? "Zu trockenen oder colorierten Längen passen die beiden Feuchtigkeitsserien, die im deutschen Shop von Ines bestellbar sind."
-        : "Die eigenen Serien für dieses Anliegen sind gerade nicht bestellbar. Direkt kaufbar sind die beiden Feuchtigkeitsserien, als Pflegerichtung für trockene Längen.";
+    if (concern === "trocken") {
+      const intro = "Zu trockenen oder colorierten Längen passen die beiden Feuchtigkeitsserien, die im deutschen Shop von Ines bestellbar sind.";
       return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Direkt zur Serie</h3><p>' + intro + '</p><div class="serie-grid result-serie-grid">' +
         '<article class="serie-card"><img class="serie-photo" src="/images/topic-shine-ends.jpg" alt="Glänzende braune Haarsträhnen auf hellem Leinen mit einem zartrosa Band" width="1152" height="864"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Renew™ Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar mittlerer bis dicker Struktur.</p><p class="serie-link"><a class="btn" href="' + renew + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
         '<article class="serie-card"><img class="serie-photo" src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1280" height="720"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Erweitertes Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar, mit Maske als drittem Schritt.</p><p class="serie-link"><a class="btn" href="' + advanced + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
         '</div><p class="hint-quiet">Preise und Verfügbarkeit können sich ändern. Es gibt keine Kaufpflicht.</p></div>';
     }
-    const why = concern === "fuelle"
-      ? "Für Haar, das weniger voll wirkt, ist die Volumenserie gerade nicht bestellbar."
-      : "Für dieses Anliegen ist hier keine passende Haarpflegeserie direkt verlinkt.";
-    return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Zum Sortiment</h3><p>' + why + ' Die Übersicht von Ines’ Shop zeigt, welche Pflege gerade bestellbar ist.</p><p><a class="btn" href="' + overview + '" rel="sponsored nofollow">Zum MONAT®-Shop von Ines</a></p></div>';
+    const picks = {
+      frizz: {
+        href: beads,
+        kicker: "Pflege für Frizz und Spitzen",
+        name: "REJUVABEADS®",
+        text: "Die Anti-Frizz-Serien sind gerade nicht bestellbar. REJUVABEADS® ist im deutschen Shop von Ines bestellbar und für Frizz und Spitzen gedacht.",
+        label: "REJUVABEADS® im Shop ansehen"
+      },
+      spliss: {
+        href: beads,
+        kicker: "Pflege für die Spitzen",
+        name: "REJUVABEADS®",
+        text: "REJUVABEADS® ist im deutschen Shop von Ines bestellbar und für die Spitzen gedacht.",
+        label: "REJUVABEADS® im Shop ansehen"
+      },
+      fuelle: {
+        href: revive,
+        kicker: "Pflege für feines Haar",
+        name: "Volumenspendendes Revive™ Shampoo",
+        text: "Die Volumenserie ist gerade nicht bestellbar. Das volumenspendende Revive™ Shampoo ist im deutschen Shop von Ines bestellbar und für feines Haar gedacht.",
+        label: "Revive™ Shampoo im Shop ansehen"
+      },
+      kopfhaut: {
+        href: scalp,
+        kicker: "Kopfhautpflege",
+        name: "MONAT Scalp Comfort™ Ausgleichendes Serum",
+        text: "Das Scalp Comfort™ Serum ist im deutschen Shop von Ines bestellbar und für die Kopfhautpflege gedacht.",
+        label: "Scalp Comfort™ Serum im Shop ansehen"
+      },
+      fettig: {
+        href: vinegar,
+        kicker: "Reinigung bei öligem Ansatz",
+        name: "Reinigende Essigspülung",
+        text: "Die reinigende Essigspülung ist im deutschen Shop von Ines bestellbar und für Haar und Kopfhaut gedacht.",
+        label: "Essigspülung im Shop ansehen"
+      }
+    };
+    const pick = picks[concern];
+    if (pick) {
+      return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Direkt zum Produkt</h3><p>' + pick.text + '</p><div class="serie-grid result-serie-grid">' +
+        '<article class="serie-card"><p class="serie-kicker">' + pick.kicker + '</p><h3>' + pick.name + '</h3><p class="serie-link"><a class="btn" href="' + pick.href + '" rel="sponsored nofollow">' + pick.label + '</a></p></article>' +
+        '</div><p class="hint-quiet">Preise und Verfügbarkeit können sich ändern. Es gibt keine Kaufpflicht.</p></div>';
+    }
+    return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Zum Sortiment</h3><p>Die Übersicht von Ines’ Shop zeigt, welche Pflege gerade bestellbar ist.</p><p><a class="btn" href="' + overview + '" rel="sponsored nofollow">Zum MONAT®-Shop von Ines</a></p></div>';
   }
 
   function renderResult() {
