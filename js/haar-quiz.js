@@ -230,7 +230,7 @@
   function seriesOffer(concern) {
     const renew = "https://fillalilla.mymonat.com/shop/products/renew-hydrating-system-6000006154?globallanguage=de&globalmarket=de";
     const advanced = "https://fillalilla.mymonat.com/shop/products/advanced-hydrating-system-6000006155?globallanguage=de&globalmarket=de";
-    const overview = "https://fillalilla.mymonat.com";
+    const overview = "https://fillalilla.mymonat.com/shop?globallanguage=de&globalmarket=de";
     const moisture = concern === "trocken" || concern === "frizz" || concern === "spliss";
     if (moisture) {
       const intro = concern === "trocken"
