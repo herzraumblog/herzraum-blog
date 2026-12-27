@@ -474,3 +474,97 @@ h2 { line-height: 1.08; }
   border-radius: 0.2rem;
 }
 .result-serie-grid { margin-top: 1rem; }
+
+
+/* Lesbarkeit: nur Beratung und Quiz-Ergebnis. Farben bleiben HerzRaum. */
+body.readable-beratung,
+body.readable-quiz {
+  color: #3d2a20;
+}
+
+body.readable-beratung h1,
+body.readable-beratung h2,
+body.readable-beratung h3,
+body.readable-quiz h1,
+body.readable-quiz h2,
+body.readable-quiz h3 {
+  font-weight: 600;
+  color: #3d2a20;
+}
+
+body.readable-beratung .page-hero p:not(.ad-note):not(.pill-label),
+body.readable-beratung .step-card p,
+body.readable-beratung .beratung-series > p:not(.ad-note):not(.hint-quiet),
+body.readable-beratung .serie-card > p:not(.serie-kicker):not(.serie-link),
+body.readable-beratung .anliegen-card > p:not(.serie-kicker):not(.serie-link),
+body.readable-beratung .hint-quiet,
+body.readable-quiz .page-hero p:not(.ad-note):not(.pill-label),
+body.readable-quiz #quiz-stage p:not(.ad-note):not(.pill-label):not(.serie-kicker):not(.eyebrow),
+body.readable-quiz .hint-quiet,
+body.readable-quiz .profile-live .hint-quiet,
+body.readable-quiz .soft-card p,
+body.readable-quiz .routine-step p,
+body.readable-quiz .result-series > p:not(.ad-note) {
+  color: #3d2a20;
+  font-size: 1.15rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+
+body.readable-beratung .ad-note,
+body.readable-beratung .pill-label,
+body.readable-beratung .serie-kicker,
+body.readable-quiz .ad-note,
+body.readable-quiz .pill-label,
+body.readable-quiz .serie-kicker,
+body.readable-quiz .eyebrow,
+body.readable-quiz .concern-kicker,
+body.readable-quiz .quiz-meta {
+  color: #3d2a20;
+  font-size: 0.88rem;
+  letter-spacing: 0.08em;
+  font-weight: 600;
+}
+
+body.readable-quiz .profile-item span {
+  color: #3d2a20;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+body.readable-quiz .profile-item strong {
+  color: #3d2a20;
+  font-size: 1.08rem;
+}
+
+body.readable-beratung .btn,
+body.readable-quiz .btn {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #7e3149;
+}
+
+body.readable-beratung .btn-ghost,
+body.readable-quiz .btn-ghost {
+  color: #3d2a20;
+}
+
+/* Bilder bleiben, nehmen dem Text aber weniger Raum */
+body.readable-beratung .step-card .step-photo,
+body.readable-beratung .serie-photo,
+body.readable-quiz .serie-photo {
+  aspect-ratio: 16 / 9;
+  max-height: 15.5rem;
+}
+
+body.readable-quiz .result-photo {
+  width: min(100%, 28rem);
+  aspect-ratio: 16 / 9;
+  max-height: 14rem;
+}
+
+body.readable-beratung .step-card p,
+body.readable-beratung .serie-card > p:not(.serie-kicker),
+body.readable-beratung .anliegen-card > p:not(.serie-kicker) {
+  max-width: 38rem;
+}
