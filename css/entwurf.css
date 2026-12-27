@@ -448,3 +448,29 @@ h2 { line-height: 1.08; }
 @media (min-width: 900px) {
   .produkte-hero-grid { grid-template-columns: minmax(0, 1.45fr) minmax(16rem, 0.75fr); gap: 3.5rem; }
 }
+
+/* Beratung und Quiz-Ergebnis: Bilder und Serienlinks */
+.step-card .step-photo,
+.serie-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  margin: 0 0 0.9rem;
+  border-radius: 0.2rem;
+}
+.beratung-series { margin-top: 2.4rem; }
+.beratung-series h2 { margin: 0.2rem 0 0.6rem; }
+.beratung-series > p { color: var(--ink-soft, #5e4a3d); max-width: 42rem; }
+.beratung-other { margin-top: 2rem; }
+.result-photo-wrap { margin: 0.4rem 0 1.1rem; }
+.result-photo {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 0.2rem;
+}
+.result-serie-grid { margin-top: 1rem; }

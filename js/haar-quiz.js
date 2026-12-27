@@ -213,6 +213,40 @@
     return opt ? opt[1] : "";
   }
 
+
+  function resultImage(concern, t) {
+    if (concern === "kopfhaut" || concern === "fettig" || t === "kopfhaut" || t === "fettig") {
+      return { src: "/images/topic-scalp-ritual.jpg", alt: "Holzbürste für die Kopfhaut neben einer Schale mit Blütenblättern auf hellem Leinen" };
+    }
+    if (concern === "fuelle" || t === "fein") {
+      return { src: "/images/topic-fine-blonde.jpg", alt: "Helle, feine Haarsträhnen auf warmem Leinen, daneben ein kleiner Zweig" };
+    }
+    if (concern === "trocken" || concern === "frizz" || concern === "spliss" || t === "frizz") {
+      return { src: "/images/topic-shine-ends.jpg", alt: "Glänzende braune Haarsträhnen auf hellem Leinen mit einem zartrosa Band" };
+    }
+    return { src: "/images/hero-still-life.jpg", alt: "Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" };
+  }
+
+  function seriesOffer(concern) {
+    const renew = "https://fillalilla.mymonat.com/shop/products/renew-hydrating-system-6000006154?globallanguage=de&globalmarket=de";
+    const advanced = "https://fillalilla.mymonat.com/shop/products/advanced-hydrating-system-6000006155?globallanguage=de&globalmarket=de";
+    const overview = "https://fillalilla.mymonat.com";
+    const moisture = concern === "trocken" || concern === "frizz" || concern === "spliss";
+    if (moisture) {
+      const intro = concern === "trocken"
+        ? "Zu trockenen oder colorierten Längen passen die beiden Feuchtigkeitsserien, die im deutschen Shop von Ines bestellbar sind."
+        : "Die eigenen Serien für dieses Anliegen sind gerade nicht bestellbar. Direkt kaufbar sind die beiden Feuchtigkeitsserien, als Pflegerichtung für trockene Längen.";
+      return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Direkt zur Serie</h3><p>' + intro + '</p><div class="serie-grid result-serie-grid">' +
+        '<article class="serie-card"><img class="serie-photo" src="/images/topic-shine-ends.jpg" alt="Glänzende braune Haarsträhnen auf hellem Leinen mit einem zartrosa Band" width="1152" height="864"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Renew™ Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar mittlerer bis dicker Struktur.</p><p class="serie-link"><a class="btn" href="' + renew + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
+        '<article class="serie-card"><img class="serie-photo" src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1280" height="720"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Erweitertes Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar, mit Maske als drittem Schritt.</p><p class="serie-link"><a class="btn" href="' + advanced + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
+        '</div><p class="hint-quiet">Preise und Verfügbarkeit können sich ändern. Es gibt keine Kaufpflicht.</p></div>';
+    }
+    const why = concern === "fuelle"
+      ? "Für Haar, das weniger voll wirkt, ist die Volumenserie gerade nicht bestellbar."
+      : "Für dieses Anliegen ist hier keine passende Haarpflegeserie direkt verlinkt.";
+    return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Zum Sortiment</h3><p>' + why + ' Die Übersicht von Ines’ Shop zeigt, welche Pflege gerade bestellbar ist.</p><p><a class="btn" href="' + overview + '" rel="sponsored nofollow">Zum MONAT®-Shop von Ines</a></p></div>';
+  }
+
   function renderResult() {
     const t = topic();
     meta.textContent = "Auswertung auf HerzRaum";
@@ -227,17 +261,18 @@
     const primary = articles.find((a) => a.id === t) || articles[0];
     const others = articles.filter((a) => a.id !== primary.id);
     const otherGuides = others.map((a) => '<a class="soft-card" href="' + a.href + '"><span class="concern-kicker">Auch auf HerzRaum</span><h3>' + a.title + "</h3><p>" + a.text + "</p></a>").join("");
-    const firstStep = '<div class="result-card" style="margin-top:1rem"><p class="eyebrow">Nächster Schritt</p><h3>Zuerst den passenden Artikel lesen</h3><p>Der Artikel erklärt die Pflege, bevor es um Produkte geht.</p><a class="soft-card" href="' + primary.href + '"><span class="concern-kicker">Passt zu deinem Ergebnis</span><h3>' + primary.title + "</h3><p>" + primary.text + '</p></a><p style="margin-top:1rem"><a class="btn" href="' + primary.href + '">Passenden Artikel lesen</a></p></div>';
-    const shop = monat
-      ? '<div class="result-card" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Danach das Sortiment ansehen</h3><p>Der Shop ist nicht der erste Weg. Zuerst erklärt der Artikel die Pflege. Den Shop von Ines kannst du danach öffnen, musst aber nichts kaufen.</p><p><a class="btn btn-ghost" href="https://fillalilla.mymonat.com" rel="sponsored nofollow">Zum MONAT®-Shop von Ines</a></p></div>'
-      : "";
+    const firstStep = '<div class="result-card" style="margin-top:1rem"><p class="eyebrow">Ratgeber</p><h3>Passender Artikel</h3><p>Der Artikel erklärt die Pflege im Alltag. Er bleibt ein zweiter Weg.</p><a class="soft-card" href="' + primary.href + '"><span class="concern-kicker">Passt zu deinem Ergebnis</span><h3>' + primary.title + "</h3><p>" + primary.text + '</p></a><p style="margin-top:1rem"><a class="btn btn-ghost" href="' + primary.href + '">Passenden Artikel lesen</a></p></div>';
+    const shop = monat ? seriesOffer(state.answers.concern) : "";
+    const pic = resultImage(state.answers.concern, t);
+    const photo = '<figure class="result-photo-wrap"><img class="result-photo" src="' + pic.src + '" alt="' + pic.alt + '" width="1152" height="864"></figure>';
     stage.innerHTML = '<p class="pill-label">Ergebnis</p><h2>Deine Empfehlung</h2>' +
+      photo +
       '<p>' + recommendation(t) + '</p>' +
       '<p class="hint-quiet">Kosmetische Einordnung, keine Diagnose und kein Versprechen zu einem Ergebnis.</p>' +
       '<div class="profile-grid" style="margin:1rem 0 1.2rem">' + profile + '</div>' +
       '<div class="result-card"><h3>Routine in drei Schritten</h3>' + stepsHtml + '</div>' +
-      firstStep +
       shop +
+      firstStep +
       '<h3 style="margin-top:1.5rem">Weitere Ratgeber auf HerzRaum</h3><div class="guide-grid">' + otherGuides + '</div>' +
       '<div class="quiz-nav" style="margin-top:1.1rem">' +
       '<a class="btn" href="/beratung/">Zur Einordnung auf HerzRaum</a>' +
