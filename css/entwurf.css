@@ -732,3 +732,17 @@ body.produkte-page .serie-steps li {
   color: #3d2a20;
   font-size: 1.05rem;
 }
+
+/* Startseite: Produkte-Button im Kopfbereich gefüllt, Palette bleibt HerzRaum. */
+body.home-page .hero-actions .btn-filled {
+  background: #9a3f5c;
+  border-color: #9a3f5c;
+  color: #fcf9f3;
+  font-weight: 600;
+}
+body.home-page .hero-actions .btn-filled:hover,
+body.home-page .hero-actions .btn-filled:focus-visible {
+  background: #7e3149;
+  border-color: #7e3149;
+  color: #fcf9f3;
+}
