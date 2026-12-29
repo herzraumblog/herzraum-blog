@@ -1,7 +1,6 @@
 (() => {
   const root = document.getElementById("quiz");
   if (!root) return;
-  const monat = root.dataset.variant === "monat";
   const stage = document.getElementById("quiz-stage");
   const profileBox = document.getElementById("profile-live");
   const meta = document.getElementById("quiz-meta");
@@ -193,15 +192,6 @@
     let protect = state.answers.budget === "klein"
       ? "Wenn die Routine kurz bleiben soll: sanft trocknen und Hitze nur, wenn sie nötig ist."
       : "Vor dem Föhnen hilft ein Schutzschritt. Weniger Hitze und weniger Reibung halten die Oberfläche ruhiger.";
-    if (monat) {
-      clean += oily
-        ? " Als Richtung im MONAT®-Sortiment kann ein klärendes Shampoo passen, etwa aus der Linie Purifying Vinegar™."
-        : " Als Richtung im MONAT®-Sortiment passt ein mildes Shampoo, abgestimmt auf Kopfhaut und Haartyp.";
-      if (t === "frizz") care += " Für trockene Längen kann Renew™ aus dem MONAT®-Sortiment eine Pflegerichtung sein.";
-      else if (t === "fein") care += " Für feines Haar eignet sich eine leichte Pflege aus dem MONAT®-Sortiment, die nicht beschwert.";
-      else care += " Eine milde Pflege aus dem MONAT®-Sortiment kann den kosmetischen Schritt ergänzen.";
-      protect += " Ein leichtes Öl wie REJUVENIQE® Oil kann die Längen geschmeidig halten.";
-    }
     return [["Reinigen", clean], ["Pflegen", care], ["Schützen", protect]];
   }
 
@@ -227,67 +217,6 @@
     return { src: "/images/hero-still-life.jpg", alt: "Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" };
   }
 
-  function seriesOffer(concern) {
-    const renew = "https://fillalilla.mymonat.com/shop/products/renew-hydrating-system-6000006154?globallanguage=de&globalmarket=de";
-    const advanced = "https://fillalilla.mymonat.com/shop/products/advanced-hydrating-system-6000006155?globallanguage=de&globalmarket=de";
-    const beads = "https://fillalilla.mymonat.com/shop/products/rejuvabeads-6000005283?globallanguage=de&globalmarket=de";
-    const revive = "https://fillalilla.mymonat.com/shop/products/volumizing-revive-shampoo-6000005359?globallanguage=de&globalmarket=de";
-    const scalp = "https://fillalilla.mymonat.com/shop/products/monat-scalp-comfort-rebalancing-serum-6000004915?globallanguage=de&globalmarket=de";
-    const vinegar = "https://fillalilla.mymonat.com/shop/products/purifying-vinegar-rinse-6000005287?globallanguage=de&globalmarket=de";
-    const overview = "https://fillalilla.mymonat.com/shop?globallanguage=de&globalmarket=de";
-    if (concern === "trocken") {
-      const intro = "Zu trockenen oder colorierten Längen passen die beiden Feuchtigkeitsserien, die im deutschen Shop von Ines bestellbar sind.";
-      return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Direkt zur Serie</h3><p>' + intro + '</p><div class="serie-grid result-serie-grid">' +
-        '<article class="serie-card"><img class="serie-photo" src="/images/topic-shine-ends.jpg" alt="Glänzende braune Haarsträhnen auf hellem Leinen mit einem zartrosa Band" width="1152" height="864"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Renew™ Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar mittlerer bis dicker Struktur.</p><p class="serie-link"><a class="btn" href="' + renew + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
-        '<article class="serie-card"><img class="serie-photo" src="/images/hero-still-life.jpg" alt="Ruhiges Stillleben mit Holzkamm, Leinentuch, Eukalyptus und getrockneten Blüten auf warmem Beige" width="1280" height="720"><p class="serie-kicker">Feuchtigkeitsserie</p><h3>Erweitertes Feuchtigkeitssystem</h3><p>Dreiteilige Pflege für trockenes Haar, mit Maske als drittem Schritt.</p><p class="serie-link"><a class="btn" href="' + advanced + '" rel="sponsored nofollow">Serie im Shop kaufen</a></p></article>' +
-        '</div><p class="hint-quiet">Preise und Verfügbarkeit können sich ändern. Es gibt keine Kaufpflicht.</p></div>';
-    }
-    const picks = {
-      frizz: {
-        href: beads,
-        kicker: "Pflege für Frizz und Spitzen",
-        name: "REJUVABEADS®",
-        text: "Die Anti-Frizz-Serien sind gerade nicht bestellbar. REJUVABEADS® ist im deutschen Shop von Ines bestellbar und für Frizz und Spitzen gedacht.",
-        label: "REJUVABEADS® im Shop ansehen"
-      },
-      spliss: {
-        href: beads,
-        kicker: "Pflege für die Spitzen",
-        name: "REJUVABEADS®",
-        text: "REJUVABEADS® ist im deutschen Shop von Ines bestellbar und für die Spitzen gedacht.",
-        label: "REJUVABEADS® im Shop ansehen"
-      },
-      fuelle: {
-        href: revive,
-        kicker: "Pflege für feines Haar",
-        name: "Volumenspendendes Revive™ Shampoo",
-        text: "Die Volumenserie ist gerade nicht bestellbar. Das volumenspendende Revive™ Shampoo ist im deutschen Shop von Ines bestellbar und für feines Haar gedacht.",
-        label: "Revive™ Shampoo im Shop ansehen"
-      },
-      kopfhaut: {
-        href: scalp,
-        kicker: "Kopfhautpflege",
-        name: "MONAT Scalp Comfort™ Ausgleichendes Serum",
-        text: "Das Scalp Comfort™ Serum ist im deutschen Shop von Ines bestellbar und für die Kopfhautpflege gedacht.",
-        label: "Scalp Comfort™ Serum im Shop ansehen"
-      },
-      fettig: {
-        href: vinegar,
-        kicker: "Reinigung bei öligem Ansatz",
-        name: "Reinigende Essigspülung",
-        text: "Die reinigende Essigspülung ist im deutschen Shop von Ines bestellbar und für Haar und Kopfhaut gedacht.",
-        label: "Essigspülung im Shop ansehen"
-      }
-    };
-    const pick = picks[concern];
-    if (pick) {
-      return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Direkt zum Produkt</h3><p>' + pick.text + '</p><div class="serie-grid result-serie-grid">' +
-        '<article class="serie-card"><p class="serie-kicker">' + pick.kicker + '</p><h3>' + pick.name + '</h3><p class="serie-link"><a class="btn" href="' + pick.href + '" rel="sponsored nofollow">' + pick.label + '</a></p></article>' +
-        '</div><p class="hint-quiet">Preise und Verfügbarkeit können sich ändern. Es gibt keine Kaufpflicht.</p></div>';
-    }
-    return '<div class="result-card result-series" style="margin-top:1rem"><p class="ad-note">Werbung | Unabhängiger MONAT® Market Partner</p><h3>Zum Sortiment</h3><p>Die Übersicht von Ines’ Shop zeigt, welche Pflege gerade bestellbar ist.</p><p><a class="btn" href="' + overview + '" rel="sponsored nofollow">Zum MONAT®-Shop von Ines</a></p></div>';
-  }
-
   function renderResult() {
     const t = topic();
     meta.textContent = "Auswertung auf HerzRaum";
@@ -303,7 +232,6 @@
     const others = articles.filter((a) => a.id !== primary.id);
     const otherGuides = others.map((a) => '<a class="soft-card" href="' + a.href + '"><span class="concern-kicker">Auch auf HerzRaum</span><h3>' + a.title + "</h3><p>" + a.text + "</p></a>").join("");
     const firstStep = '<div class="result-card" style="margin-top:1rem"><p class="eyebrow">Ratgeber</p><h3>Passender Artikel</h3><p>Der Artikel erklärt die Pflege im Alltag. Er bleibt ein zweiter Weg.</p><a class="soft-card" href="' + primary.href + '"><span class="concern-kicker">Passt zu deinem Ergebnis</span><h3>' + primary.title + "</h3><p>" + primary.text + '</p></a><p style="margin-top:1rem"><a class="btn btn-ghost" href="' + primary.href + '">Passenden Artikel lesen</a></p></div>';
-    const shop = monat ? seriesOffer(state.answers.concern) : "";
     const pic = resultImage(state.answers.concern, t);
     const photo = '<figure class="result-photo-wrap"><img class="result-photo" src="' + pic.src + '" alt="' + pic.alt + '" width="1152" height="864"></figure>';
     stage.innerHTML = '<p class="pill-label">Ergebnis</p><h2>Deine Empfehlung</h2>' +
@@ -312,7 +240,6 @@
       '<p class="hint-quiet">Kosmetische Einordnung, keine Diagnose und kein Versprechen zu einem Ergebnis.</p>' +
       '<div class="profile-grid" style="margin:1rem 0 1.2rem">' + profile + '</div>' +
       '<div class="result-card"><h3>Routine in drei Schritten</h3>' + stepsHtml + '</div>' +
-      shop +
       firstStep +
       '<h3 style="margin-top:1.5rem">Weitere Ratgeber auf HerzRaum</h3><div class="guide-grid">' + otherGuides + '</div>' +
       '<div class="quiz-nav" style="margin-top:1.1rem">' +
